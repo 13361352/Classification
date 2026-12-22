@@ -29,7 +29,35 @@
       z-index: 0;
       overflow: hidden;
     }
-    /* 晴天：温暖金色陽光光暈 + 呼吸動畫 */
+    /* 右上角天氣圖片（sun.png / cloud.png） */
+    #weather-bg-icon {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 130px;
+      height: auto;
+      max-width: 28vw;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 0;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.3));
+    }
+    #weather-bg-icon.icon-sunny {
+      animation: sunFloat 5s ease-in-out infinite alternate;
+    }
+    #weather-bg-icon.icon-cloudy {
+      animation: cloudFloat 4s ease-in-out infinite alternate;
+    }
+    @keyframes sunFloat {
+      0% { transform: scale(1) rotate(-4deg); }
+      100% { transform: scale(1.06) rotate(4deg); }
+    }
+    @keyframes cloudFloat {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(6px); }
+    }
+
+    /* 晴天：溫暖金色陽光光暈 + 呼吸動畫 */
     #weather-fx.fx-sunny {
       background:
         radial-gradient(circle at 88% 12%, rgba(255, 224, 102, 0.55) 0%, rgba(255, 193, 7, 0.25) 22%, rgba(255, 235, 150, 0.08) 48%, transparent 72%),
@@ -547,6 +575,8 @@
 
 <!-- 天氣背景特效容器（陽光 / 下雨） -->
 <div id="weather-fx"></div>
+<!-- 右上角天氣圖片（晴天：sun.png / 雨天：cloud.png） -->
+<img id="weather-bg-icon" src="sun.png" alt="天氣圖示">
 
 <div id="drag-ghost">🍖</div>
 
@@ -694,6 +724,7 @@
   const displayChefName = document.getElementById('displayChefName');
   const weatherDisplay = document.getElementById('weatherDisplay');
   const weatherFx = document.getElementById('weather-fx');
+  const weatherBgIcon = document.getElementById('weather-bg-icon');
   const rankListEl = document.getElementById('rankList');
   const fullRankModal = document.getElementById('fullRankModal');
   const fullRankListEl = document.getElementById('fullRankList');
@@ -718,10 +749,14 @@
     weatherFx.innerHTML = '';
     if (weather === 'sunny') {
       weatherFx.className = 'fx-sunny';
+      weatherBgIcon.src = 'sun.png';
+      weatherBgIcon.className = 'icon-sunny';
       weatherDisplay.textContent = '☀️ 晴 +10%';
       weatherDisplay.className = 'weather-badge weather-sunny';
     } else {
       weatherFx.className = 'fx-cloudy';
+      weatherBgIcon.src = 'cloud.png';
+      weatherBgIcon.className = 'icon-cloudy';
       weatherDisplay.textContent = '🌧️ 陰 -10%';
       weatherDisplay.className = 'weather-badge weather-cloudy';
       // 產生 45 滴動態雨滴
