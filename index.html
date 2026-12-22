@@ -56,36 +56,37 @@
       width: 100%;
       max-width: 460px;
       height: 760px;
-      background: rgba(43, 38, 64, 0.85);
+      background: rgba(43, 38, 64, 0.35);
       border: 3px solid #ff9f1c;
       border-radius: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
       overflow: hidden;
     }
 
     /* 右側食譜提示框 */
     #recipe-sidebar {
       width: 280px;
-      background: rgba(35, 31, 53, 0.88);
+      background: rgba(35, 31, 53, 0.38);
       border: 3px solid #2ec4b6;
       border-radius: 16px;
       padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
       max-height: 760px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.85);
     }
     #recipe-sidebar h2 {
       font-size: 17px;
       color: #2ec4b6;
       text-align: center;
       padding-bottom: 8px;
-      border-bottom: 2px dashed #4a406e;
+      border-bottom: 2px dashed rgba(255,255,255,0.3);
       margin-bottom: 8px;
     }
     .recipe-list {
@@ -97,7 +98,7 @@
       padding-right: 4px;
     }
     .recipe-item {
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(24, 21, 38, 0.35);
       border-radius: 8px;
       padding: 6px 9px;
       border-left: 4px solid #ff9f1c;
@@ -112,22 +113,22 @@
     }
     .recipe-formula {
       font-size: 12px;
-      color: #e2e8f0;
+      color: #f1f5f9;
     }
     .tips-box {
       margin-top: 10px;
-      background: rgba(46, 196, 182, 0.14);
+      background: rgba(24, 21, 38, 0.4);
       border: 1px solid #2ec4b6;
       border-radius: 10px;
       padding: 8px 10px;
       font-size: 12px;
-      color: #cbd5e1;
+      color: #f1f5f9;
       line-height: 1.45;
     }
 
     /* 頂部資訊列 */
     #top-bar {
-      background: rgba(24, 21, 38, 0.92);
+      background: rgba(24, 21, 38, 0.55);
       padding: 10px 10px;
       display: flex;
       justify-content: space-between;
@@ -136,6 +137,7 @@
       font-weight: bold;
       border-bottom: 2px solid #ff9f1c;
       gap: 4px;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.8);
     }
     .stat-box span { color: #ffbf69; }
     .weather-badge {
@@ -146,17 +148,17 @@
       white-space: nowrap;
     }
     .weather-sunny {
-      background: rgba(251, 191, 36, 0.22);
+      background: rgba(251, 191, 36, 0.28);
       border: 1px solid #fbbf24;
       color: #fde047;
     }
     .weather-cloudy {
-      background: rgba(148, 163, 184, 0.25);
-      border: 1px solid #94a3b8;
-      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.35);
+      border: 1px solid #cbd5e1;
+      color: #f1f5f9;
     }
     .mini-rank-btn {
-      background: #2b2640;
+      background: rgba(43, 38, 64, 0.65);
       color: #ffbf69;
       border: 1px solid #ff9f1c;
       border-radius: 12px;
@@ -172,13 +174,13 @@
       align-items: flex-end;
       height: 195px;
       padding: 8px;
-      background: linear-gradient(180deg, rgba(58, 50, 86, 0.78) 0%, rgba(43, 38, 64, 0.78) 100%);
-      border-bottom: 4px solid #4a406e;
+      background: linear-gradient(180deg, rgba(58, 50, 86, 0.2) 0%, rgba(43, 38, 64, 0.25) 100%);
+      border-bottom: 4px solid rgba(74, 64, 110, 0.6);
     }
     .customer-slot {
       width: 31.5%;
       height: 175px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(24, 21, 38, 0.25);
       border-radius: 12px;
       padding: 6px;
       display: flex;
@@ -192,10 +194,10 @@
     .customer-slot.active:hover, .customer-slot.drag-over {
       transform: scale(1.03);
       border-color: #2ec4b6;
-      background: rgba(46, 196, 182, 0.22);
+      background: rgba(46, 196, 182, 0.32);
     }
     .order-bubble {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.92);
       color: #1e1b2e;
       border-radius: 10px;
       padding: 5px;
@@ -216,7 +218,7 @@
     .patience-bar {
       width: 100%;
       height: 7px;
-      background: #181526;
+      background: rgba(24, 21, 38, 0.7);
       border-radius: 4px;
       overflow: hidden;
     }
@@ -228,7 +230,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      background: rgba(35, 31, 53, 0.85);
+      background: rgba(35, 31, 53, 0.25);
       flex: 1;
       justify-content: center;
     }
@@ -241,8 +243,8 @@
     .station-box {
       flex: 1;
       height: 84px;
-      background: rgba(22, 19, 33, 0.9);
-      border: 2px dashed #5c5285;
+      background: rgba(22, 19, 33, 0.45);
+      border: 2px dashed rgba(255, 255, 255, 0.45);
       border-radius: 12px;
       display: flex;
       flex-direction: column;
@@ -252,23 +254,24 @@
       position: relative;
       padding: 4px;
       transition: border-color 0.15s, transform 0.1s;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.85);
     }
     .station-box.ready-drag {
       border-style: solid;
       border-color: #22c55e;
-      background: rgba(34, 197, 94, 0.16);
+      background: rgba(34, 197, 94, 0.28);
       cursor: grab;
     }
     .station-box.ready-drag:active { cursor: grabbing; }
-    .fryer-box { border-color: #eab308; background: rgba(31, 28, 20, 0.9); }
-    .drink-box { border-style: solid; border-color: #2ec4b6; background: rgba(21, 37, 48, 0.9); }
-    .ice-box { border-style: solid; border-color: #f472b6; background: rgba(41, 24, 39, 0.9); }
+    .fryer-box { border-color: #eab308; background: rgba(31, 28, 20, 0.45); }
+    .drink-box { border-style: solid; border-color: #2ec4b6; background: rgba(21, 37, 48, 0.45); }
+    .ice-box { border-style: solid; border-color: #f472b6; background: rgba(41, 24, 39, 0.45); }
 
     .plate-slot {
       flex: 1;
       height: 88px;
-      background: rgba(47, 42, 71, 0.9);
-      border: 2px solid #7b6fa8;
+      background: rgba(47, 42, 71, 0.45);
+      border: 2px solid #9f92cc;
       border-radius: 12px;
       display: flex;
       flex-direction: column;
@@ -277,21 +280,22 @@
       cursor: pointer;
       position: relative;
       transition: all 0.15s;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.85);
     }
     .plate-slot.drag-over {
       border-color: #22c55e !important;
-      background: rgba(34, 197, 94, 0.25) !important;
+      background: rgba(34, 197, 94, 0.35) !important;
       transform: scale(1.04);
     }
 
     .item-icon { font-size: 28px; pointer-events: none; display: flex; align-items: center; justify-content: center; gap: 3px; flex-wrap: wrap; }
-    .item-label { font-size: 11px; color: #cbd5e1; margin-top: 2px; text-align: center; pointer-events: none; line-height: 1.2; }
+    .item-label { font-size: 11px; color: #f1f5f9; margin-top: 2px; text-align: center; pointer-events: none; line-height: 1.2; }
     .cook-progress {
       position: absolute;
       bottom: 5px;
       width: 82%;
       height: 5px;
-      background: #333;
+      background: rgba(0,0,0,0.6);
       border-radius: 3px;
       overflow: hidden;
       pointer-events: none;
@@ -300,7 +304,7 @@
 
     /* 底部食材櫃（2排共8個按鍵） */
     #ingredients-area {
-      background: rgba(24, 21, 38, 0.94);
+      background: rgba(24, 21, 38, 0.45);
       padding: 10px;
       border-top: 2px solid #ff9f1c;
       display: grid;
@@ -308,7 +312,7 @@
       gap: 6px;
     }
     .ing-btn {
-      background: #2b2640;
+      background: rgba(43, 38, 64, 0.55);
       border: 2px solid #ff9f1c;
       border-radius: 10px;
       padding: 6px 2px;
@@ -319,10 +323,11 @@
       justify-content: center;
       cursor: pointer;
       transition: transform 0.08s;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.85);
     }
     .ing-btn:active { transform: scale(0.92); }
-    .ing-btn.side-btn { border-color: #2ec4b6; background: #1c2e38; }
-    .ing-btn.trash { border-color: #e71d36; background: #3b1822; }
+    .ing-btn.side-btn { border-color: #2ec4b6; background: rgba(28, 46, 56, 0.55); }
+    .ing-btn.trash { border-color: #e71d36; background: rgba(59, 24, 34, 0.55); }
     .ing-btn span:first-child { font-size: 22px; }
     .ing-btn span:last-child { font-size: 11px; margin-top: 2px; font-weight: bold; }
 
@@ -341,7 +346,7 @@
     #overlay {
       position: absolute;
       inset: 0;
-      background: rgba(24, 21, 38, 0.94);
+      background: rgba(24, 21, 38, 0.72);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -358,7 +363,7 @@
       margin-bottom: 14px;
       border-radius: 20px;
       border: 2px solid #ff9f1c;
-      background: #12101d;
+      background: rgba(18, 16, 29, 0.85);
       color: #ffffff;
       font-size: 15px;
       text-align: center;
@@ -389,8 +394,8 @@
     #leaderboard {
       width: 270px;
       margin-top: 16px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 159, 28, 0.4);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 159, 28, 0.5);
       border-radius: 12px;
       padding: 10px 14px;
       text-align: left;
@@ -401,7 +406,7 @@
       display: flex;
       justify-content: space-between;
       padding: 4px 0;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
     }
     #leaderboard li:last-child { border-bottom: none; }
 
@@ -409,7 +414,7 @@
     #fullRankModal {
       position: absolute;
       inset: 0;
-      background: rgba(18, 16, 29, 0.98);
+      background: rgba(18, 16, 29, 0.92);
       display: none;
       flex-direction: column;
       padding: 20px;
@@ -437,7 +442,7 @@
     #fullRankScroll { flex: 1; overflow-y: auto; padding-right: 4px; }
     #fullRankList { list-style: none; display: flex; flex-direction: column; gap: 8px; }
     .full-rank-item {
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.08);
       border-radius: 10px;
       padding: 10px 12px;
       display: flex;
@@ -445,9 +450,9 @@
       align-items: center;
       border-left: 4px solid #64748b;
     }
-    .full-rank-item.top-1 { border-left-color: #ffd700; background: rgba(255, 215, 0, 0.12); }
-    .full-rank-item.top-2 { border-left-color: #c0c0c0; background: rgba(192, 192, 192, 0.1); }
-    .full-rank-item.top-3 { border-left-color: #cd7f32; background: rgba(205, 127, 50, 0.1); }
+    .full-rank-item.top-1 { border-left-color: #ffd700; background: rgba(255, 215, 0, 0.15); }
+    .full-rank-item.top-2 { border-left-color: #c0c0c0; background: rgba(192, 192, 192, 0.12); }
+    .full-rank-item.top-3 { border-left-color: #cd7f32; background: rgba(205, 127, 50, 0.12); }
     .rank-left { display: flex; flex-direction: column; gap: 2px; }
     .rank-name { font-size: 15px; font-weight: bold; color: #ffffff; }
     .rank-date { font-size: 11px; color: #94a3b8; }
@@ -477,7 +482,7 @@
       top: 50px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(0, 0, 0, 0.88);
+      background: rgba(0, 0, 0, 0.85);
       color: #ffbf69;
       padding: 5px 14px;
       border-radius: 20px;
@@ -1121,7 +1126,7 @@
       const c = customers[i];
       if (!c) {
         el.className = 'customer-slot';
-        el.innerHTML = '<div style="color:#64748b; font-size:12px; margin:auto;">等待客人...</div>';
+        el.innerHTML = '<div style="color:#f1f5f9; font-size:12px; margin:auto; text-shadow:0 1px 2px rgba(0,0,0,0.8);">等待客人...</div>';
       } else {
         el.className = 'customer-slot active';
         const barColor = c.patience > 50 ? '#2ec4b6' : (c.patience > 25 ? '#ff9f1c' : '#e71d36');
@@ -1174,7 +1179,7 @@
 
     const fEl = document.getElementById('fryer-station');
     if (fryer.state === 'empty') {
-      fEl.innerHTML = '<div class="item-icon"><img src="ff.png" class="food-img" style="opacity:0.75;"></div><div class="item-label">點我炸薯條</div>';
+      fEl.innerHTML = '<div class="item-icon"><img src="ff.png" class="food-img" style="opacity:0.85;"></div><div class="item-label">點我炸薯條</div>';
     } else if (fryer.state === 'cooking') {
       const isDone = fryer.progress >= 50;
       const color = isDone ? '#22c55e' : '#eab308';
@@ -1222,7 +1227,7 @@
       const p = plates[i];
       el.onmousedown = null;
       el.ontouchstart = null;
-      el.style.borderColor = (selectedPlate === i) ? '#ffbf69' : '#7b6fa8';
+      el.style.borderColor = (selectedPlate === i) ? '#ffbf69' : '#9f92cc';
       el.style.boxShadow = (selectedPlate === i) ? '0 0 12px rgba(255,191,105,0.5)' : 'none';
 
       if (!p) {
