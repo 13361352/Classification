@@ -21,7 +21,7 @@
       overflow-x: hidden;
     }
 
-    /* 天氣特效層（固定於背景與遊戲之間，不擋住點擊） */
+    /* 天氣特效層 */
     #weather-fx {
       position: fixed;
       inset: 0;
@@ -57,7 +57,6 @@
       100% { transform: translateY(6px); }
     }
 
-    /* 晴天：溫暖金色陽光光暈 + 呼吸動畫 */
     #weather-fx.fx-sunny {
       background:
         radial-gradient(circle at 88% 12%, rgba(255, 224, 102, 0.55) 0%, rgba(255, 193, 7, 0.25) 22%, rgba(255, 235, 150, 0.08) 48%, transparent 72%),
@@ -68,11 +67,9 @@
       0% { opacity: 0.78; }
       100% { opacity: 1; }
     }
-    /* 陰天：微涼藍灰氛圍濾鏡 */
     #weather-fx.fx-cloudy {
       background: rgba(15, 23, 42, 0.28);
     }
-    /* 下雨雨滴樣式與動畫 */
     .rain-drop {
       position: absolute;
       top: -25px;
@@ -140,7 +137,6 @@
       overflow: hidden;
     }
 
-    /* 右側食譜提示框 */
     #recipe-sidebar {
       width: 280px;
       background: rgba(35, 31, 53, 0.38);
@@ -199,7 +195,6 @@
       line-height: 1.45;
     }
 
-    /* 頂部資訊列 */
     #top-bar {
       background: rgba(24, 21, 38, 0.55);
       padding: 10px 10px;
@@ -240,7 +235,6 @@
       cursor: pointer;
     }
 
-    /* 客人區 */
     #customers-area {
       display: flex;
       justify-content: space-around;
@@ -297,7 +291,6 @@
     }
     .patience-fill { height: 100%; background: #2ec4b6; width: 100%; transition: width 0.2s linear; }
 
-    /* 料理台區（設備列 + 組裝托盤列） */
     #counter-area {
       padding: 10px;
       display: flex;
@@ -375,7 +368,6 @@
     }
     .cook-fill { height: 100%; width: 0%; background: #ff9f1c; }
 
-    /* 底部食材櫃（2排共8個按鍵） */
     #ingredients-area {
       background: rgba(24, 21, 38, 0.45);
       padding: 10px;
@@ -404,7 +396,6 @@
     .ing-btn span:first-child { font-size: 22px; }
     .ing-btn span:last-child { font-size: 11px; margin-top: 2px; font-weight: bold; }
 
-    /* 拖曳跟隨圖示 */
     #drag-ghost {
       position: fixed;
       pointer-events: none;
@@ -415,7 +406,6 @@
       filter: drop-shadow(0 4px 10px rgba(0,0,0,0.8));
     }
 
-    /* 覆蓋層與排行榜視窗 */
     #overlay {
       position: absolute;
       inset: 0;
@@ -483,7 +473,6 @@
     }
     #leaderboard li:last-child { border-bottom: none; }
 
-    /* 完整排行榜彈出視窗 */
     #fullRankModal {
       position: absolute;
       inset: 0;
@@ -573,15 +562,11 @@
 </head>
 <body>
 
-<!-- 天氣背景特效容器（陽光 / 下雨） -->
 <div id="weather-fx"></div>
-<!-- 右上角天氣圖片（晴天：sun.png / 雨天：cloud.png） -->
 <img id="weather-bg-icon" src="sun.png" alt="天氣圖示">
-
 <div id="drag-ghost">🍖</div>
 
 <div id="main-wrapper">
-  <!-- 左側：主遊戲區 -->
   <div id="game-board">
     <div id="top-bar">
       <div class="stat-box">👨‍🍳 <span id="displayChefName">大廚</span></div>
@@ -593,14 +578,12 @@
 
     <div id="toast">提示訊息</div>
 
-    <!-- 客人區 -->
     <div id="customers-area">
       <div class="customer-slot" id="cust-0" data-cust="0" onclick="serveCustomer(0)"></div>
       <div class="customer-slot" id="cust-1" data-cust="1" onclick="serveCustomer(1)"></div>
       <div class="customer-slot" id="cust-2" data-cust="2" onclick="serveCustomer(2)"></div>
     </div>
 
-    <!-- 料理台 -->
     <div id="counter-area">
       <div class="station-row">
         <div class="station-box" id="grill-0"></div>
@@ -617,7 +600,6 @@
       </div>
     </div>
 
-    <!-- 底部食材櫃 -->
     <div id="ingredients-area">
       <div class="ing-btn" onclick="addMeat()"><span><img src="meat.png" class="food-img-btn"></span><span>煎肉排</span></div>
       <div class="ing-btn" onclick="addBun()"><span><img src="bread.png" class="food-img-btn"></span><span>放麵包</span></div>
@@ -629,10 +611,9 @@
       <div class="ing-btn trash" onclick="trashSelected()"><span>🗑️</span><span>清空托盤</span></div>
     </div>
 
-    <!-- 開始與結算覆蓋層 -->
     <div id="overlay">
       <h1 id="ov-title">🍔 小鎮漢堡大廚 2.0</h1>
-      <p id="ov-desc">新增炸薯條、冰淇淋、起司培根與天氣系統！<br><strong>☀️ 晴天收入 +10%</strong> / <strong>🌧️ 陰雨收入 -10%</strong></p>
+      <p id="ov-desc">新增炸薯條、冰淇淋、起司培根、天氣系統與出餐音效！<br><strong>☀️ 晴天收入 +10%</strong> / <strong>🌧️ 陰雨收入 -10%</strong></p>
       <input type="text" id="chefNameInput" maxlength="10" placeholder="請輸入你的大廚暱稱">
       <div class="btn-group">
         <button id="startBtn" onclick="startGame()">開始營業</button>
@@ -644,7 +625,6 @@
       </div>
     </div>
 
-    <!-- 完整排行榜彈出視窗 -->
     <div id="fullRankModal">
       <div class="modal-header">
         <h2>🏆 全部玩家營業額總榜</h2>
@@ -660,7 +640,6 @@
     </div>
   </div>
 
-  <!-- 右側：餐點食材提示框 -->
   <aside id="recipe-sidebar">
     <div>
       <h2>📋 豪華菜單食譜</h2>
@@ -718,7 +697,43 @@
   let timeLeft = 120;
   let gameInterval = null;
   let isPlaying = false;
-  let currentWeather = 'sunny'; // 'sunny' (+10%) 或 'cloudy' (-10%)
+  let currentWeather = 'sunny';
+
+  // --- 新增：音效系統 (Web Audio API) ---
+  let audioCtx = null;
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) audioCtx = new AudioContextClass();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playSuccessSound() {
+    initAudio();
+    if (!audioCtx) return;
+
+    const now = audioCtx.currentTime;
+    // 清脆收銀機兩段式音效（叮-噹！）
+    const playTone = (freq, startTime, duration, volume) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, startTime);
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + duration);
+    };
+
+    playTone(987.77, now, 0.16, 0.22);        // B5
+    playTone(1318.51, now + 0.09, 0.28, 0.25); // E6
+  }
 
   const chefNameInput = document.getElementById('chefNameInput');
   const displayChefName = document.getElementById('displayChefName');
@@ -759,7 +774,6 @@
       weatherBgIcon.className = 'icon-cloudy';
       weatherDisplay.textContent = '🌧️ 陰 -10%';
       weatherDisplay.className = 'weather-badge weather-cloudy';
-      // 產生 45 滴動態雨滴
       for (let i = 0; i < 45; i++) {
         const drop = document.createElement('div');
         drop.className = 'rain-drop';
@@ -777,7 +791,6 @@
     applyWeatherVisuals(currentWeather);
   }
 
-  // 頁面剛載入時也先套用一次預設天氣視覺
   setRandomWeather();
 
   function startCustomDrag(e, type, index, iconHtml) {
@@ -927,6 +940,8 @@
   }
 
   function startGame() {
+    initAudio(); // 解鎖瀏覽器音效播放權限
+
     const inputVal = chefNameInput.value.trim();
     currentChefName = inputVal || '見習大廚';
     localStorage.setItem('burgerChefName', currentChefName);
@@ -1182,6 +1197,8 @@
     if (req.ice && iceCream.state !== 'ready') burgerOk = false;
 
     if (burgerOk) {
+      playSuccessSound(); // 播放出餐成功音效！
+
       if (matchedPlateIdx !== -1) plates[matchedPlateIdx] = null;
       if (req.fries) { fryer.state = 'empty'; fryer.progress = 0; }
       if (req.drink) { drink.state = 'empty'; drink.progress = 0; }
