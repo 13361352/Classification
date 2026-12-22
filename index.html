@@ -7,7 +7,8 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
     body {
-      background-color: #1e1b2e;
+      background: url('eat.png') no-repeat center center fixed;
+      background-size: cover;
       color: #ffffff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       display: flex;
@@ -16,6 +17,18 @@
       min-height: 100vh;
       padding: 10px;
       touch-action: manipulation;
+    }
+    .cola-img {
+      height: 36px;
+      width: auto;
+      vertical-align: middle;
+      object-fit: contain;
+    }
+    .cola-img-sm {
+      height: 18px;
+      width: auto;
+      vertical-align: middle;
+      object-fit: contain;
     }
     #main-wrapper {
       display: flex;
@@ -31,7 +44,7 @@
       width: 100%;
       max-width: 460px;
       height: 760px;
-      background: #2b2640;
+      background: rgba(43, 38, 64, 0.85);
       border: 3px solid #ff9f1c;
       border-radius: 16px;
       display: flex;
@@ -45,7 +58,7 @@
     /* 右側食譜提示框 */
     #recipe-sidebar {
       width: 280px;
-      background: #231f35;
+      background: rgba(35, 31, 53, 0.88);
       border: 3px solid #2ec4b6;
       border-radius: 16px;
       padding: 14px;
@@ -72,7 +85,7 @@
       padding-right: 4px;
     }
     .recipe-item {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.08);
       border-radius: 8px;
       padding: 6px 9px;
       border-left: 4px solid #ff9f1c;
@@ -102,7 +115,7 @@
 
     /* 頂部資訊列 */
     #top-bar {
-      background: #181526;
+      background: rgba(24, 21, 38, 0.92);
       padding: 10px 12px;
       display: flex;
       justify-content: space-between;
@@ -129,13 +142,13 @@
       align-items: flex-end;
       height: 195px;
       padding: 8px;
-      background: linear-gradient(180deg, #3a3256 0%, #2b2640 100%);
+      background: linear-gradient(180deg, rgba(58, 50, 86, 0.78) 0%, rgba(43, 38, 64, 0.78) 100%);
       border-bottom: 4px solid #4a406e;
     }
     .customer-slot {
       width: 31.5%;
       height: 175px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.08);
       border-radius: 12px;
       padding: 6px;
       display: flex;
@@ -149,7 +162,7 @@
     .customer-slot.active:hover, .customer-slot.drag-over {
       transform: scale(1.03);
       border-color: #2ec4b6;
-      background: rgba(46, 196, 182, 0.2);
+      background: rgba(46, 196, 182, 0.22);
     }
     .order-bubble {
       background: #ffffff;
@@ -185,7 +198,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      background: #231f35;
+      background: rgba(35, 31, 53, 0.85);
       flex: 1;
       justify-content: center;
     }
@@ -198,7 +211,7 @@
     .station-box {
       flex: 1;
       height: 84px;
-      background: #161321;
+      background: rgba(22, 19, 33, 0.9);
       border: 2px dashed #5c5285;
       border-radius: 12px;
       display: flex;
@@ -213,18 +226,18 @@
     .station-box.ready-drag {
       border-style: solid;
       border-color: #22c55e;
-      background: rgba(34, 197, 94, 0.12);
+      background: rgba(34, 197, 94, 0.16);
       cursor: grab;
     }
     .station-box.ready-drag:active { cursor: grabbing; }
-    .fryer-box { border-color: #eab308; background: #1f1c14; }
-    .drink-box { border-style: solid; border-color: #2ec4b6; background: #152530; }
-    .ice-box { border-style: solid; border-color: #f472b6; background: #291827; }
+    .fryer-box { border-color: #eab308; background: rgba(31, 28, 20, 0.9); }
+    .drink-box { border-style: solid; border-color: #2ec4b6; background: rgba(21, 37, 48, 0.9); }
+    .ice-box { border-style: solid; border-color: #f472b6; background: rgba(41, 24, 39, 0.9); }
 
     .plate-slot {
       flex: 1;
       height: 88px;
-      background: #2f2a47;
+      background: rgba(47, 42, 71, 0.9);
       border: 2px solid #7b6fa8;
       border-radius: 12px;
       display: flex;
@@ -257,7 +270,7 @@
 
     /* 底部食材櫃（2排共8個按鍵） */
     #ingredients-area {
-      background: #181526;
+      background: rgba(24, 21, 38, 0.94);
       padding: 10px;
       border-top: 2px solid #ff9f1c;
       display: grid;
@@ -282,7 +295,7 @@
     .ing-btn span:first-child { font-size: 22px; }
     .ing-btn span:last-child { font-size: 11px; margin-top: 2px; font-weight: bold; }
 
-    /* 拖曳跟隨圖示（支援手機與滑鼠視覺回饋） */
+    /* 拖曳跟隨圖示 */
     #drag-ghost {
       position: fixed;
       pointer-events: none;
@@ -297,7 +310,7 @@
     #overlay {
       position: absolute;
       inset: 0;
-      background: rgba(24, 21, 38, 0.96);
+      background: rgba(24, 21, 38, 0.94);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -474,18 +487,15 @@
 
     <!-- 料理台 -->
     <div id="counter-area">
-      <!-- 第一排：兩個煎鍋 + 炸薯條機 -->
       <div class="station-row">
         <div class="station-box" id="grill-0"></div>
         <div class="station-box" id="grill-1"></div>
         <div class="station-box fryer-box" id="fryer-station" onclick="clickFryer()"></div>
       </div>
-      <!-- 第二排：飲料機 + 冰淇淋機 -->
       <div class="station-row">
         <div class="station-box drink-box" id="drink-station" onclick="clickDrink()"></div>
         <div class="station-box ice-box" id="ice-station" onclick="clickIceCream()"></div>
       </div>
-      <!-- 第三排：兩個漢堡組裝托盤 -->
       <div class="station-row">
         <div class="plate-slot" id="plate-0" data-plate="0" onclick="selectPlate(0)"></div>
         <div class="plate-slot" id="plate-1" data-plate="1" onclick="selectPlate(1)"></div>
@@ -542,7 +552,7 @@
       <div class="recipe-list">
         <div class="recipe-item">
           <div class="recipe-title"><span>單點冰可樂 / 霜淇淋</span><span>$15~$20</span></div>
-          <div class="recipe-formula">🥤 點飲料機 / 🍦 點冰淇淋機</div>
+          <div class="recipe-formula"><img src="cola.png" class="cola-img-sm"> 點飲料機 / 🍦 點冰淇淋機</div>
         </div>
         <div class="recipe-item">
           <div class="recipe-title"><span>現炸黃金薯條</span><span>$25</span></div>
@@ -566,7 +576,7 @@
         </div>
         <div class="recipe-item">
           <div class="recipe-title"><span>起司培根可樂餐</span><span>$60</span></div>
-          <div class="recipe-formula">🍔 起司培根堡 + 🥤 冰可樂</div>
+          <div class="recipe-formula">🍔 起司培根堡 + <img src="cola.png" class="cola-img-sm"> 冰可樂</div>
         </div>
         <div class="recipe-item">
           <div class="recipe-title"><span>甜蜜下午茶組</span><span>$45</span></div>
@@ -574,7 +584,7 @@
         </div>
         <div class="recipe-item">
           <div class="recipe-title"><span>無敵巨無霸全餐</span><span>$85</span></div>
-          <div class="recipe-formula">🍞+🍖+🧀+🥓+🥬+🍅 + 🍟 + 🥤</div>
+          <div class="recipe-formula">🍞+🍖+🧀+🥓+🥬+🍅 + 🍟 + <img src="cola.png" class="cola-img-sm"></div>
         </div>
       </div>
     </div>
@@ -604,10 +614,7 @@
   chefNameInput.value = currentChefName;
   let chefLeaderboard = JSON.parse(localStorage.getItem('burgerChefAllRecords')) || [];
 
-  // 設備與食材狀態
-  // grills: progress 0~220 (50~155為熟透黃金期，大幅延長不易燒焦！>155才燒焦)
   let grills = [null, null];
-  // fryer: state: 'empty' | 'cooking' | 'ready' | 'burnt', progress: 0~200
   let fryer = { state: 'empty', progress: 0 };
   let drink = { state: 'empty', progress: 0 };
   let iceCream = { state: 'empty', progress: 0 };
@@ -615,8 +622,7 @@
   let selectedPlate = 0;
   let customers = [null, null, null];
 
-  // 自訂通用拖曳系統（同時支援滑鼠與手機觸控）
-  let dragState = null; // { type: 'grill', index: 0 } 或 { type: 'plate', index: 0 }
+  let dragState = null;
 
   function startCustomDrag(e, type, index, iconChar) {
     if (!isPlaying) return;
@@ -643,7 +649,6 @@
       dragGhost.style.left = clientX + 'px';
       dragGhost.style.top = clientY + 'px';
 
-      // 高亮目標區塊
       document.querySelectorAll('.plate-slot, .customer-slot').forEach(el => el.classList.remove('drag-over'));
       const targetEl = document.elementFromPoint(clientX, clientY);
       if (targetEl) {
@@ -682,7 +687,6 @@
         }
       }
     } else {
-      // 如果只是輕點沒有拖曳，執行原本的點擊快捷邏輯
       if (dragState.type === 'grill') {
         clickGrill(dragState.index);
       } else if (dragState.type === 'plate') {
@@ -692,7 +696,6 @@
     dragState = null;
   }
 
-  // 排行榜功能
   function renderPreviewLeaderboard() {
     const top3 = chefLeaderboard.slice(0, 3);
     if (top3.length === 0) {
@@ -751,10 +754,10 @@
     { burger: { bun: true, meat: true, cheese: true, bacon: true, lettuce: false, tomato: false }, fries: false, drink: false, ice: false, label: '🍔🧀🥓 起司培根堡', price: 45 },
     { burger: { bun: true, meat: true, cheese: false, bacon: false, lettuce: true, tomato: true }, fries: false, drink: false, ice: false, label: '🍔🥗 田園鮮蔬堡', price: 45 },
     { burger: { bun: true, meat: true, cheese: false, bacon: false, lettuce: false, tomato: false }, fries: true, drink: false, ice: false, label: '🍔+🍟 美式薯條餐', price: 55 },
-    { burger: { bun: true, meat: true, cheese: true, bacon: true, lettuce: false, tomato: false }, fries: false, drink: true, ice: false, label: '🍔🧀🥓+🥤 培根可樂餐', price: 60 },
-    { burger: { bun: true, meat: true, cheese: true, bacon: true, lettuce: true, tomato: true }, fries: true, drink: true, ice: false, label: '🍔👑+🍟+🥤 巨無霸全餐', price: 85 },
+    { burger: { bun: true, meat: true, cheese: true, bacon: true, lettuce: false, tomato: false }, fries: false, drink: true, ice: false, label: '🍔🧀🥓+<img src="cola.png" class="cola-img-sm"> 培根可樂餐', price: 60 },
+    { burger: { bun: true, meat: true, cheese: true, bacon: true, lettuce: true, tomato: true }, fries: true, drink: true, ice: false, label: '🍔👑+🍟+<img src="cola.png" class="cola-img-sm"> 巨無霸全餐', price: 85 },
     { burger: null, fries: true, drink: false, ice: false, label: '🍟 單點炸薯條', price: 25 },
-    { burger: null, fries: false, drink: true, ice: false, label: '🥤 單點冰可樂', price: 15 },
+    { burger: null, fries: false, drink: true, ice: false, label: '<img src="cola.png" class="cola-img-sm"> 單點冰可樂', price: 15 },
     { burger: null, fries: false, drink: false, ice: true, label: '🍦 香草霜淇淋', price: 20 },
     { burger: null, fries: true, drink: false, ice: true, label: '🍟+🍦 甜蜜下午茶', price: 45 }
   ];
@@ -805,36 +808,29 @@
       return;
     }
 
-    // 煎肉排速度調慢，熟透黃金期大幅延長 (50 ~ 155，約有 9 秒緩衝不會焦)
     for (let i = 0; i < 2; i++) {
       if (grills[i]) {
         grills[i].progress += 2.2;
       }
     }
 
-    // 炸薯條機進度 (50 ~ 160 為炸好，超過 160 才會焦)
     if (fryer.state === 'cooking') {
       fryer.progress += 2.5;
-      if (fryer.progress >= 50 && fryer.progress <= 160) {
-        // 保持炸好狀態提示
-      } else if (fryer.progress > 160) {
+      if (fryer.progress > 160) {
         fryer.state = 'burnt';
       }
     }
 
-    // 飲料機進度
     if (drink.state === 'filling') {
       drink.progress += 12;
       if (drink.progress >= 100) drink.state = 'ready';
     }
 
-    // 冰淇淋機進度
     if (iceCream.state === 'filling') {
       iceCream.progress += 12;
       if (iceCream.progress >= 100) iceCream.state = 'ready';
     }
 
-    // 客人耐心
     let activeCount = 0;
     for (let i = 0; i < 3; i++) {
       if (customers[i]) {
@@ -865,7 +861,6 @@
     customers[slot] = { avatar, order, patience: 100 };
   }
 
-  // 操作邏輯
   function addMeat() {
     const emptyGrill = grills.findIndex(g => g === null);
     if (emptyGrill === -1) {
@@ -1065,7 +1060,6 @@
   }
 
   function renderAll() {
-    // 客人
     for (let i = 0; i < 3; i++) {
       const el = document.getElementById(`cust-${i}`);
       const c = customers[i];
@@ -1088,7 +1082,6 @@
       }
     }
 
-    // 煎鍋（綁定拖曳與點擊）
     for (let i = 0; i < 2; i++) {
       const el = document.getElementById(`grill-${i}`);
       const g = grills[i];
@@ -1123,7 +1116,6 @@
       }
     }
 
-    // 炸薯條機
     const fEl = document.getElementById('fryer-station');
     if (fryer.state === 'empty') {
       fEl.innerHTML = '<div class="item-icon">🥔</div><div class="item-label">點我炸薯條</div>';
@@ -1143,10 +1135,9 @@
       fEl.innerHTML = '<div class="item-icon">🔥</div><div class="item-label" style="color:#ef4444; font-weight:bold;">炸焦！點丟棄</div>';
     }
 
-    // 飲料機
     const dEl = document.getElementById('drink-station');
     if (drink.state === 'empty') {
-      dEl.innerHTML = '<div class="item-icon">🥤</div><div class="item-label">點我裝可樂</div>';
+      dEl.innerHTML = '<div class="item-icon"><img src="cola.png" class="cola-img"></div><div class="item-label">點我裝可樂</div>';
     } else if (drink.state === 'filling') {
       dEl.innerHTML = `
         <div class="item-icon">⏳</div>
@@ -1154,10 +1145,9 @@
         <div class="cook-progress"><div class="cook-fill" style="width:${drink.progress}%; background:#2ec4b6;"></div></div>
       `;
     } else {
-      dEl.innerHTML = '<div class="item-icon">🧋</div><div class="item-label" style="color:#2ec4b6; font-weight:bold;">冰可樂完成！</div>';
+      dEl.innerHTML = '<div class="item-icon"><img src="cola.png" class="cola-img"></div><div class="item-label" style="color:#2ec4b6; font-weight:bold;">冰可樂完成！</div>';
     }
 
-    // 冰淇淋機
     const iEl = document.getElementById('ice-station');
     if (iceCream.state === 'empty') {
       iEl.innerHTML = '<div class="item-icon">🍨</div><div class="item-label">點我擠霜淇淋</div>';
@@ -1171,7 +1161,6 @@
       iEl.innerHTML = '<div class="item-icon">🍦</div><div class="item-label" style="color:#f472b6; font-weight:bold;">霜淇淋完成！</div>';
     }
 
-    // 組裝托盤（也支援直接拖曳給客人出餐！）
     for (let i = 0; i < 2; i++) {
       const el = document.getElementById(`plate-${i}`);
       const p = plates[i];
