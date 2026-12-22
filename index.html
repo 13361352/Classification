@@ -17,7 +17,50 @@
       min-height: 100vh;
       padding: 10px;
       touch-action: manipulation;
+      position: relative;
+      overflow-x: hidden;
     }
+
+    /* 天氣特效層（固定於背景與遊戲之間，不擋住點擊） */
+    #weather-fx {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    /* 晴天：温暖金色陽光光暈 + 呼吸動畫 */
+    #weather-fx.fx-sunny {
+      background:
+        radial-gradient(circle at 88% 12%, rgba(255, 224, 102, 0.55) 0%, rgba(255, 193, 7, 0.25) 22%, rgba(255, 235, 150, 0.08) 48%, transparent 72%),
+        linear-gradient(135deg, transparent 30%, rgba(255, 236, 153, 0.14) 55%, rgba(255, 215, 64, 0.22) 100%);
+      animation: sunGlow 4s ease-in-out infinite alternate;
+    }
+    @keyframes sunGlow {
+      0% { opacity: 0.78; }
+      100% { opacity: 1; }
+    }
+    /* 陰天：微涼藍灰氛圍濾鏡 */
+    #weather-fx.fx-cloudy {
+      background: rgba(15, 23, 42, 0.28);
+    }
+    /* 下雨雨滴樣式與動畫 */
+    .rain-drop {
+      position: absolute;
+      top: -25px;
+      width: 2px;
+      height: 18px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(186, 230, 253, 0.85));
+      border-radius: 2px;
+      animation: rainFall linear infinite;
+    }
+    @keyframes rainFall {
+      0% { transform: translateY(-20px) translateX(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 0.85; }
+      100% { transform: translateY(105vh) translateX(-18px); opacity: 0; }
+    }
+
     .food-img {
       height: 36px;
       width: auto;
@@ -51,6 +94,8 @@
       flex-wrap: wrap;
       width: 100%;
       max-width: 780px;
+      position: relative;
+      z-index: 1;
     }
     #game-board {
       width: 100%;
@@ -500,6 +545,9 @@
 </head>
 <body>
 
+<!-- 天氣背景特效容器（陽光 / 下雨） -->
+<div id="weather-fx"></div>
+
 <div id="drag-ghost">🍖</div>
 
 <div id="main-wrapper">
@@ -554,7 +602,7 @@
     <!-- 開始與結算覆蓋層 -->
     <div id="overlay">
       <h1 id="ov-title">🍔 小鎮漢堡大廚 2.0</h1>
-      <p id="ov-desc">新增炸薯條、冰淇淋、起司培根與天氣系統！<br><strong>☀️ 晴天收入 +10%</strong> / <strong>☁️ 陰天收入 -10%</strong></p>
+      <p id="ov-desc">新增炸薯條、冰淇淋、起司培根與天氣系統！<br><strong>☀️ 晴天收入 +10%</strong> / <strong>🌧️ 陰雨收入 -10%</strong></p>
       <input type="text" id="chefNameInput" maxlength="10" placeholder="請輸入你的大廚暱稱">
       <div class="btn-group">
         <button id="startBtn" onclick="startGame()">開始營業</button>
@@ -628,7 +676,7 @@
     <div class="tips-box">
       🌦️ <strong>今日天氣影響：</strong><br>
       ☀️ 晴天：出餐總收入 <strong>+10%</strong><br>
-      ☁️ 陰天：出餐總收入 <strong>-10%</strong><br><br>
+      🌧️ 陰雨：出餐總收入 <strong>-10%</strong><br><br>
       🖐️ <strong>操作技巧：</strong><br>
       肉排變<strong>綠色</strong>後，按住拖到托盤（或直接點擊）。
     </div>
@@ -645,6 +693,7 @@
   const chefNameInput = document.getElementById('chefNameInput');
   const displayChefName = document.getElementById('displayChefName');
   const weatherDisplay = document.getElementById('weatherDisplay');
+  const weatherFx = document.getElementById('weather-fx');
   const rankListEl = document.getElementById('rankList');
   const fullRankModal = document.getElementById('fullRankModal');
   const fullRankListEl = document.getElementById('fullRankList');
@@ -665,16 +714,36 @@
 
   let dragState = null;
 
-  function setRandomWeather() {
-    currentWeather = Math.random() < 0.5 ? 'sunny' : 'cloudy';
-    if (currentWeather === 'sunny') {
+  function applyWeatherVisuals(weather) {
+    weatherFx.innerHTML = '';
+    if (weather === 'sunny') {
+      weatherFx.className = 'fx-sunny';
       weatherDisplay.textContent = '☀️ 晴 +10%';
       weatherDisplay.className = 'weather-badge weather-sunny';
     } else {
-      weatherDisplay.textContent = '☁️ 陰 -10%';
+      weatherFx.className = 'fx-cloudy';
+      weatherDisplay.textContent = '🌧️ 陰 -10%';
       weatherDisplay.className = 'weather-badge weather-cloudy';
+      // 產生 45 滴動態雨滴
+      for (let i = 0; i < 45; i++) {
+        const drop = document.createElement('div');
+        drop.className = 'rain-drop';
+        drop.style.left = Math.random() * 100 + 'vw';
+        drop.style.animationDuration = (0.65 + Math.random() * 0.65) + 's';
+        drop.style.animationDelay = (Math.random() * 2) + 's';
+        drop.style.height = (14 + Math.random() * 14) + 'px';
+        weatherFx.appendChild(drop);
+      }
     }
   }
+
+  function setRandomWeather() {
+    currentWeather = Math.random() < 0.5 ? 'sunny' : 'cloudy';
+    applyWeatherVisuals(currentWeather);
+  }
+
+  // 頁面剛載入時也先套用一次預設天氣視覺
+  setRandomWeather();
 
   function startCustomDrag(e, type, index, iconHtml) {
     if (!isPlaying) return;
@@ -845,7 +914,7 @@
     document.getElementById('timer').textContent = timeLeft;
     document.getElementById('overlay').style.display = 'none';
 
-    showToast(currentWeather === 'sunny' ? '☀️ 今日晴天！所有收入 +10%' : '☁️ 今日陰天，所有收入 -10%');
+    showToast(currentWeather === 'sunny' ? '☀️ 今日晴天！所有收入 +10%' : '🌧️ 今日陰雨，所有收入 -10%');
 
     spawnCustomer();
     renderAll();
@@ -1087,7 +1156,7 @@
       const baseEarned = req.price + tip;
       const weatherMultiplier = currentWeather === 'sunny' ? 1.1 : 0.9;
       const earned = Math.round(baseEarned * weatherMultiplier);
-      const weatherTag = currentWeather === 'sunny' ? '☀️+10%' : '☁️-10%';
+      const weatherTag = currentWeather === 'sunny' ? '☀️+10%' : '🌧️-10%';
 
       score += earned;
       document.getElementById('score').textContent = score;
@@ -1113,7 +1182,7 @@
     clearInterval(gameInterval);
     saveToLeaderboard(currentChefName, score);
 
-    const wLabel = currentWeather === 'sunny' ? '☀️ 晴天 (+10%)' : '☁️ 陰天 (-10%)';
+    const wLabel = currentWeather === 'sunny' ? '☀️ 晴天 (+10%)' : '🌧️ 陰雨 (-10%)';
     document.getElementById('ov-title').textContent = '⏰ 營業結束！';
     document.getElementById('ov-desc').innerHTML = `今日天氣：${wLabel}<br><strong>${currentChefName}</strong> 今日總營業額：<strong>$${score}</strong>`;
     document.getElementById('startBtn').textContent = '再玩一局';
