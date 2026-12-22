@@ -18,17 +18,29 @@
       padding: 10px;
       touch-action: manipulation;
     }
-    .cola-img {
+    .food-img {
       height: 36px;
       width: auto;
+      max-width: 52px;
       vertical-align: middle;
       object-fit: contain;
+      border-radius: 4px;
     }
-    .cola-img-sm {
+    .food-img-sm {
       height: 18px;
       width: auto;
+      max-width: 26px;
       vertical-align: middle;
       object-fit: contain;
+      border-radius: 2px;
+    }
+    .food-img-btn {
+      height: 26px;
+      width: auto;
+      max-width: 40px;
+      object-fit: contain;
+      border-radius: 4px;
+      margin-bottom: 2px;
     }
     #main-wrapper {
       display: flex;
@@ -254,7 +266,7 @@
       transform: scale(1.04);
     }
 
-    .item-icon { font-size: 28px; pointer-events: none; }
+    .item-icon { font-size: 28px; pointer-events: none; display: flex; align-items: center; justify-content: center; gap: 3px; flex-wrap: wrap; }
     .item-label { font-size: 11px; color: #cbd5e1; margin-top: 2px; text-align: center; pointer-events: none; line-height: 1.2; }
     .cook-progress {
       position: absolute;
@@ -286,6 +298,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       cursor: pointer;
       transition: transform 0.08s;
     }
@@ -504,13 +517,13 @@
 
     <!-- 底部食材櫃 -->
     <div id="ingredients-area">
-      <div class="ing-btn" onclick="addMeat()"><span>🥩</span><span>煎肉排</span></div>
-      <div class="ing-btn" onclick="addBun()"><span>🍞</span><span>放麵包</span></div>
+      <div class="ing-btn" onclick="addMeat()"><span><img src="meat.png" class="food-img-btn"></span><span>煎肉排</span></div>
+      <div class="ing-btn" onclick="addBun()"><span><img src="bread.png" class="food-img-btn"></span><span>放麵包</span></div>
       <div class="ing-btn" onclick="addTopping('cheese')"><span>🧀</span><span>加起司</span></div>
       <div class="ing-btn" onclick="addTopping('bacon')"><span>🥓</span><span>加培根</span></div>
       <div class="ing-btn" onclick="addTopping('lettuce')"><span>🥬</span><span>加生菜</span></div>
       <div class="ing-btn" onclick="addTopping('tomato')"><span>🍅</span><span>加番茄</span></div>
-      <div class="ing-btn side-btn" onclick="clickFryer()"><span>🥔</span><span>炸薯條</span></div>
+      <div class="ing-btn side-btn" onclick="clickFryer()"><span><img src="ff.png" class="food-img-btn"></span><span>炸薯條</span></div>
       <div class="ing-btn trash" onclick="trashSelected()"><span>🗑️</span><span>清空托盤</span></div>
     </div>
 
@@ -552,39 +565,39 @@
       <div class="recipe-list">
         <div class="recipe-item">
           <div class="recipe-title"><span>單點冰可樂 / 霜淇淋</span><span>$15~$20</span></div>
-          <div class="recipe-formula"><img src="cola.png" class="cola-img-sm"> 點飲料機 / 🍦 點冰淇淋機</div>
+          <div class="recipe-formula"><img src="cola.png" class="food-img-sm"> 點飲料機 / <img src="ice.png" class="food-img-sm"> 點冰淇淋機</div>
         </div>
         <div class="recipe-item">
           <div class="recipe-title"><span>現炸黃金薯條</span><span>$25</span></div>
-          <div class="recipe-formula">🥔 炸薯條 → 變綠點擊裝盒 🍟</div>
+          <div class="recipe-formula"><img src="ff.png" class="food-img-sm"> 炸薯條 → 變綠點擊裝盒</div>
         </div>
         <div class="recipe-item">
           <div class="recipe-title"><span>經典肉排堡</span><span>$30</span></div>
-          <div class="recipe-formula">🍞 麵包 + 🍖 熟肉排</div>
+          <div class="recipe-formula"><img src="bread.png" class="food-img-sm"> 麵包 + <img src="meat.png" class="food-img-sm"> 熟肉排</div>
         </div>
         <div class="recipe-item">
           <div class="recipe-title"><span>起司培根堡</span><span>$45</span></div>
-          <div class="recipe-formula">🍞 + 🍖 + 🧀 起司 + 🥓 培根</div>
+          <div class="recipe-formula"><img src="bread.png" class="food-img-sm"> + <img src="meat.png" class="food-img-sm"> + 🧀 起司 + 🥓 培根</div>
         </div>
         <div class="recipe-item">
           <div class="recipe-title"><span>田園鮮蔬堡</span><span>$45</span></div>
-          <div class="recipe-formula">🍞 + 🍖 + 🥬 生菜 + 🍅 番茄</div>
+          <div class="recipe-formula"><img src="bread.png" class="food-img-sm"> + <img src="meat.png" class="food-img-sm"> + 🥬 生菜 + 🍅 番茄</div>
         </div>
         <div class="recipe-item">
           <div class="recipe-title"><span>美式薯條套餐</span><span>$55</span></div>
-          <div class="recipe-formula">🍔 經典肉排堡 + 🍟 炸薯條</div>
+          <div class="recipe-formula">🍔 經典肉排堡 + <img src="ff.png" class="food-img-sm"> 炸薯條</div>
         </div>
         <div class="recipe-item">
           <div class="recipe-title"><span>起司培根可樂餐</span><span>$60</span></div>
-          <div class="recipe-formula">🍔 起司培根堡 + <img src="cola.png" class="cola-img-sm"> 冰可樂</div>
+          <div class="recipe-formula">🍔 起司培根堡 + <img src="cola.png" class="food-img-sm"> 冰可樂</div>
         </div>
         <div class="recipe-item">
           <div class="recipe-title"><span>甜蜜下午茶組</span><span>$45</span></div>
-          <div class="recipe-formula">🍟 炸薯條 + 🍦 香草霜淇淋</div>
+          <div class="recipe-formula"><img src="ff.png" class="food-img-sm"> 炸薯條 + <img src="ice.png" class="food-img-sm"> 香草霜淇淋</div>
         </div>
         <div class="recipe-item">
           <div class="recipe-title"><span>無敵巨無霸全餐</span><span>$85</span></div>
-          <div class="recipe-formula">🍞+🍖+🧀+🥓+🥬+🍅 + 🍟 + <img src="cola.png" class="cola-img-sm"></div>
+          <div class="recipe-formula"><img src="bread.png" class="food-img-sm">+<img src="meat.png" class="food-img-sm">+🧀+🥓+🥬+🍅 + <img src="ff.png" class="food-img-sm"> + <img src="cola.png" class="food-img-sm"></div>
         </div>
       </div>
     </div>
@@ -624,12 +637,12 @@
 
   let dragState = null;
 
-  function startCustomDrag(e, type, index, iconChar) {
+  function startCustomDrag(e, type, index, iconHtml) {
     if (!isPlaying) return;
     const clientX = e.touches ? e.touches[0].clientX : e.clientX;
     const clientY = e.touches ? e.touches[0].clientY : e.clientY;
     dragState = { type, index, startX: clientX, startY: clientY, moved: false };
-    dragGhost.textContent = iconChar;
+    dragGhost.innerHTML = iconHtml;
   }
 
   window.addEventListener('mousemove', handleDragMove);
@@ -753,13 +766,13 @@
     { burger: { bun: true, meat: true, cheese: false, bacon: false, lettuce: false, tomato: false }, fries: false, drink: false, ice: false, label: '🍔 經典肉排堡', price: 30 },
     { burger: { bun: true, meat: true, cheese: true, bacon: true, lettuce: false, tomato: false }, fries: false, drink: false, ice: false, label: '🍔🧀🥓 起司培根堡', price: 45 },
     { burger: { bun: true, meat: true, cheese: false, bacon: false, lettuce: true, tomato: true }, fries: false, drink: false, ice: false, label: '🍔🥗 田園鮮蔬堡', price: 45 },
-    { burger: { bun: true, meat: true, cheese: false, bacon: false, lettuce: false, tomato: false }, fries: true, drink: false, ice: false, label: '🍔+🍟 美式薯條餐', price: 55 },
-    { burger: { bun: true, meat: true, cheese: true, bacon: true, lettuce: false, tomato: false }, fries: false, drink: true, ice: false, label: '🍔🧀🥓+<img src="cola.png" class="cola-img-sm"> 培根可樂餐', price: 60 },
-    { burger: { bun: true, meat: true, cheese: true, bacon: true, lettuce: true, tomato: true }, fries: true, drink: true, ice: false, label: '🍔👑+🍟+<img src="cola.png" class="cola-img-sm"> 巨無霸全餐', price: 85 },
-    { burger: null, fries: true, drink: false, ice: false, label: '🍟 單點炸薯條', price: 25 },
-    { burger: null, fries: false, drink: true, ice: false, label: '<img src="cola.png" class="cola-img-sm"> 單點冰可樂', price: 15 },
-    { burger: null, fries: false, drink: false, ice: true, label: '🍦 香草霜淇淋', price: 20 },
-    { burger: null, fries: true, drink: false, ice: true, label: '🍟+🍦 甜蜜下午茶', price: 45 }
+    { burger: { bun: true, meat: true, cheese: false, bacon: false, lettuce: false, tomato: false }, fries: true, drink: false, ice: false, label: '🍔+<img src="ff.png" class="food-img-sm"> 美式薯條餐', price: 55 },
+    { burger: { bun: true, meat: true, cheese: true, bacon: true, lettuce: false, tomato: false }, fries: false, drink: true, ice: false, label: '🍔🧀🥓+<img src="cola.png" class="food-img-sm"> 培根可樂餐', price: 60 },
+    { burger: { bun: true, meat: true, cheese: true, bacon: true, lettuce: true, tomato: true }, fries: true, drink: true, ice: false, label: '🍔👑+<img src="ff.png" class="food-img-sm">+<img src="cola.png" class="food-img-sm"> 巨無霸全餐', price: 85 },
+    { burger: null, fries: true, drink: false, ice: false, label: '<img src="ff.png" class="food-img-sm"> 單點炸薯條', price: 25 },
+    { burger: null, fries: false, drink: true, ice: false, label: '<img src="cola.png" class="food-img-sm"> 單點冰可樂', price: 15 },
+    { burger: null, fries: false, drink: false, ice: true, label: '<img src="ice.png" class="food-img-sm"> 香草霜淇淋', price: 20 },
+    { burger: null, fries: true, drink: false, ice: true, label: '<img src="ff.png" class="food-img-sm">+<img src="ice.png" class="food-img-sm"> 甜蜜下午茶', price: 45 }
   ];
 
   function showToast(msg) {
@@ -894,7 +907,7 @@
     p.meat = true;
     selectedPlate = plateIdx;
     grills[grillIdx] = null;
-    showToast('🍖 肉排成功放入托盤！');
+    showToast('肉排成功放入托盤！');
     renderAll();
   }
 
@@ -929,7 +942,7 @@
         showToast('薯條還在油炸中...');
       } else if (fryer.progress <= 160) {
         fryer.state = 'ready';
-        showToast('🍟 黃金薯條已裝盒備妥！');
+        showToast('黃金薯條已裝盒備妥！');
         renderAll();
       }
     } else if (fryer.state === 'burnt') {
@@ -1094,50 +1107,50 @@
       } else {
         let status = '煎煮中...';
         let color = '#ff9f1c';
-        let icon = '🥩';
+        let iconHtml = '<img src="meat.png" class="food-img" style="filter:brightness(0.85);">';
         if (g.progress >= 50 && g.progress <= 155) {
           status = '熟了！拖到托盤';
           color = '#22c55e';
-          icon = '🍖';
+          iconHtml = '<img src="meat.png" class="food-img">';
           el.classList.add('ready-drag');
         } else if (g.progress > 155) {
           status = '燒焦了！點丟棄';
           color = '#ef4444';
-          icon = '🔥';
+          iconHtml = '🔥';
         }
         const pct = Math.min(100, (g.progress / 155) * 100);
         el.innerHTML = `
-          <div class="item-icon">${icon}</div>
+          <div class="item-icon">${iconHtml}</div>
           <div class="item-label" style="color:${color}; font-weight:bold;">${status}</div>
           <div class="cook-progress"><div class="cook-fill" style="width:${pct}%; background:${color};"></div></div>
         `;
-        el.onmousedown = (e) => startCustomDrag(e, 'grill', i, icon);
-        el.ontouchstart = (e) => startCustomDrag(e, 'grill', i, icon);
+        el.onmousedown = (e) => startCustomDrag(e, 'grill', i, iconHtml);
+        el.ontouchstart = (e) => startCustomDrag(e, 'grill', i, iconHtml);
       }
     }
 
     const fEl = document.getElementById('fryer-station');
     if (fryer.state === 'empty') {
-      fEl.innerHTML = '<div class="item-icon">🥔</div><div class="item-label">點我炸薯條</div>';
+      fEl.innerHTML = '<div class="item-icon"><img src="ff.png" class="food-img" style="opacity:0.75;"></div><div class="item-label">點我炸薯條</div>';
     } else if (fryer.state === 'cooking') {
       const isDone = fryer.progress >= 50;
       const color = isDone ? '#22c55e' : '#eab308';
       const label = isDone ? '炸好了！點裝盒' : '油炸中...';
       const pct = Math.min(100, (fryer.progress / 160) * 100);
       fEl.innerHTML = `
-        <div class="item-icon">${isDone ? '🍟' : '⏳'}</div>
+        <div class="item-icon">${isDone ? '<img src="ff.png" class="food-img">' : '⏳'}</div>
         <div class="item-label" style="color:${color}; font-weight:bold;">${label}</div>
         <div class="cook-progress"><div class="cook-fill" style="width:${pct}%; background:${color};"></div></div>
       `;
     } else if (fryer.state === 'ready') {
-      fEl.innerHTML = '<div class="item-icon">🍟</div><div class="item-label" style="color:#22c55e; font-weight:bold;">薯條備妥！</div>';
+      fEl.innerHTML = '<div class="item-icon"><img src="ff.png" class="food-img"></div><div class="item-label" style="color:#22c55e; font-weight:bold;">薯條備妥！</div>';
     } else {
       fEl.innerHTML = '<div class="item-icon">🔥</div><div class="item-label" style="color:#ef4444; font-weight:bold;">炸焦！點丟棄</div>';
     }
 
     const dEl = document.getElementById('drink-station');
     if (drink.state === 'empty') {
-      dEl.innerHTML = '<div class="item-icon"><img src="cola.png" class="cola-img"></div><div class="item-label">點我裝可樂</div>';
+      dEl.innerHTML = '<div class="item-icon"><img src="cola.png" class="food-img"></div><div class="item-label">點我裝可樂</div>';
     } else if (drink.state === 'filling') {
       dEl.innerHTML = `
         <div class="item-icon">⏳</div>
@@ -1145,12 +1158,12 @@
         <div class="cook-progress"><div class="cook-fill" style="width:${drink.progress}%; background:#2ec4b6;"></div></div>
       `;
     } else {
-      dEl.innerHTML = '<div class="item-icon"><img src="cola.png" class="cola-img"></div><div class="item-label" style="color:#2ec4b6; font-weight:bold;">冰可樂完成！</div>';
+      dEl.innerHTML = '<div class="item-icon"><img src="cola.png" class="food-img"></div><div class="item-label" style="color:#2ec4b6; font-weight:bold;">冰可樂完成！</div>';
     }
 
     const iEl = document.getElementById('ice-station');
     if (iceCream.state === 'empty') {
-      iEl.innerHTML = '<div class="item-icon">🍨</div><div class="item-label">點我擠霜淇淋</div>';
+      iEl.innerHTML = '<div class="item-icon"><img src="ice.png" class="food-img"></div><div class="item-label">點我擠霜淇淋</div>';
     } else if (iceCream.state === 'filling') {
       iEl.innerHTML = `
         <div class="item-icon">⏳</div>
@@ -1158,7 +1171,7 @@
         <div class="cook-progress"><div class="cook-fill" style="width:${iceCream.progress}%; background:#f472b6;"></div></div>
       `;
     } else {
-      iEl.innerHTML = '<div class="item-icon">🍦</div><div class="item-label" style="color:#f472b6; font-weight:bold;">霜淇淋完成！</div>';
+      iEl.innerHTML = '<div class="item-icon"><img src="ice.png" class="food-img"></div><div class="item-label" style="color:#f472b6; font-weight:bold;">霜淇淋完成！</div>';
     }
 
     for (let i = 0; i < 2; i++) {
@@ -1172,14 +1185,14 @@
       if (!p) {
         el.innerHTML = `<div class="item-label">空托盤 ${i + 1}</div>`;
       } else {
-        let icons = '🍞';
-        if (p.meat) icons += '🍖';
+        let icons = '<img src="bread.png" class="food-img-sm">';
+        if (p.meat) icons += '<img src="meat.png" class="food-img-sm">';
         if (p.cheese) icons += '🧀';
         if (p.bacon) icons += '🥓';
         if (p.lettuce) icons += '🥬';
         if (p.tomato) icons += '🍅';
         el.innerHTML = `
-          <div class="item-icon" style="font-size:21px;">${icons}</div>
+          <div class="item-icon" style="font-size:20px;">${icons}</div>
           <div class="item-label">${selectedPlate === i ? '★ 選取中 (可拖給客人)' : '點選取 / 拖給客人'}</div>
         `;
         el.onmousedown = (e) => startCustomDrag(e, 'plate', i, '🍔');
