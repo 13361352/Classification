@@ -519,10 +519,10 @@
     <div id="ingredients-area">
       <div class="ing-btn" onclick="addMeat()"><span><img src="meat.png" class="food-img-btn"></span><span>煎肉排</span></div>
       <div class="ing-btn" onclick="addBun()"><span><img src="bread.png" class="food-img-btn"></span><span>放麵包</span></div>
-      <div class="ing-btn" onclick="addTopping('cheese')"><span>🧀</span><span>加起司</span></div>
-      <div class="ing-btn" onclick="addTopping('bacon')"><span>🥓</span><span>加培根</span></div>
-      <div class="ing-btn" onclick="addTopping('lettuce')"><span>🥬</span><span>加生菜</span></div>
-      <div class="ing-btn" onclick="addTopping('tomato')"><span>🍅</span><span>加番茄</span></div>
+      <div class="ing-btn" onclick="addTopping('cheese')"><span><img src="cheese.png" class="food-img-btn"></span><span>加起司</span></div>
+      <div class="ing-btn" onclick="addTopping('bacon')"><span><img src="bacon.png" class="food-img-btn"></span><span>加培根</span></div>
+      <div class="ing-btn" onclick="addTopping('lettuce')"><span><img src="veg.png" class="food-img-btn"></span><span>加生菜</span></div>
+      <div class="ing-btn" onclick="addTopping('tomato')"><span><img src="tomato.png" class="food-img-btn"></span><span>加番茄</span></div>
       <div class="ing-btn side-btn" onclick="clickFryer()"><span><img src="ff.png" class="food-img-btn"></span><span>炸薯條</span></div>
       <div class="ing-btn trash" onclick="trashSelected()"><span>🗑️</span><span>清空托盤</span></div>
     </div>
@@ -577,11 +577,11 @@
         </div>
         <div class="recipe-item">
           <div class="recipe-title"><span>起司培根堡</span><span>$45</span></div>
-          <div class="recipe-formula"><img src="bread.png" class="food-img-sm"> + <img src="meat.png" class="food-img-sm"> + 🧀 起司 + 🥓 培根</div>
+          <div class="recipe-formula"><img src="bread.png" class="food-img-sm"> + <img src="meat.png" class="food-img-sm"> + <img src="cheese.png" class="food-img-sm"> 起司 + <img src="bacon.png" class="food-img-sm"> 培根</div>
         </div>
         <div class="recipe-item">
           <div class="recipe-title"><span>田園鮮蔬堡</span><span>$45</span></div>
-          <div class="recipe-formula"><img src="bread.png" class="food-img-sm"> + <img src="meat.png" class="food-img-sm"> + 🥬 生菜 + 🍅 番茄</div>
+          <div class="recipe-formula"><img src="bread.png" class="food-img-sm"> + <img src="meat.png" class="food-img-sm"> + <img src="veg.png" class="food-img-sm"> 生菜 + <img src="tomato.png" class="food-img-sm"> 番茄</div>
         </div>
         <div class="recipe-item">
           <div class="recipe-title"><span>美式薯條套餐</span><span>$55</span></div>
@@ -597,7 +597,7 @@
         </div>
         <div class="recipe-item">
           <div class="recipe-title"><span>無敵巨無霸全餐</span><span>$85</span></div>
-          <div class="recipe-formula"><img src="bread.png" class="food-img-sm">+<img src="meat.png" class="food-img-sm">+🧀+🥓+🥬+🍅 + <img src="ff.png" class="food-img-sm"> + <img src="cola.png" class="food-img-sm"></div>
+          <div class="recipe-formula"><img src="bread.png" class="food-img-sm">+<img src="meat.png" class="food-img-sm">+<img src="cheese.png" class="food-img-sm">+<img src="bacon.png" class="food-img-sm">+<img src="veg.png" class="food-img-sm">+<img src="tomato.png" class="food-img-sm"> + <img src="ff.png" class="food-img-sm"> + <img src="cola.png" class="food-img-sm"></div>
         </div>
       </div>
     </div>
@@ -764,10 +764,10 @@
   const avatars = ['👩', '👨', '👧', '👦', '🧔', '👵', '👱‍♀️', '🧑'];
   const possibleOrders = [
     { burger: { bun: true, meat: true, cheese: false, bacon: false, lettuce: false, tomato: false }, fries: false, drink: false, ice: false, label: '🍔 經典肉排堡', price: 30 },
-    { burger: { bun: true, meat: true, cheese: true, bacon: true, lettuce: false, tomato: false }, fries: false, drink: false, ice: false, label: '🍔🧀🥓 起司培根堡', price: 45 },
-    { burger: { bun: true, meat: true, cheese: false, bacon: false, lettuce: true, tomato: true }, fries: false, drink: false, ice: false, label: '🍔🥗 田園鮮蔬堡', price: 45 },
+    { burger: { bun: true, meat: true, cheese: true, bacon: true, lettuce: false, tomato: false }, fries: false, drink: false, ice: false, label: '🍔<img src="cheese.png" class="food-img-sm"><img src="bacon.png" class="food-img-sm"> 起司培根堡', price: 45 },
+    { burger: { bun: true, meat: true, cheese: false, bacon: false, lettuce: true, tomato: true }, fries: false, drink: false, ice: false, label: '🍔<img src="veg.png" class="food-img-sm"><img src="tomato.png" class="food-img-sm"> 田園鮮蔬堡', price: 45 },
     { burger: { bun: true, meat: true, cheese: false, bacon: false, lettuce: false, tomato: false }, fries: true, drink: false, ice: false, label: '🍔+<img src="ff.png" class="food-img-sm"> 美式薯條餐', price: 55 },
-    { burger: { bun: true, meat: true, cheese: true, bacon: true, lettuce: false, tomato: false }, fries: false, drink: true, ice: false, label: '🍔🧀🥓+<img src="cola.png" class="food-img-sm"> 培根可樂餐', price: 60 },
+    { burger: { bun: true, meat: true, cheese: true, bacon: true, lettuce: false, tomato: false }, fries: false, drink: true, ice: false, label: '🍔<img src="cheese.png" class="food-img-sm"><img src="bacon.png" class="food-img-sm">+<img src="cola.png" class="food-img-sm"> 培根可樂餐', price: 60 },
     { burger: { bun: true, meat: true, cheese: true, bacon: true, lettuce: true, tomato: true }, fries: true, drink: true, ice: false, label: '🍔👑+<img src="ff.png" class="food-img-sm">+<img src="cola.png" class="food-img-sm"> 巨無霸全餐', price: 85 },
     { burger: null, fries: true, drink: false, ice: false, label: '<img src="ff.png" class="food-img-sm"> 單點炸薯條', price: 25 },
     { burger: null, fries: false, drink: true, ice: false, label: '<img src="cola.png" class="food-img-sm"> 單點冰可樂', price: 15 },
@@ -1187,10 +1187,10 @@
       } else {
         let icons = '<img src="bread.png" class="food-img-sm">';
         if (p.meat) icons += '<img src="meat.png" class="food-img-sm">';
-        if (p.cheese) icons += '🧀';
-        if (p.bacon) icons += '🥓';
-        if (p.lettuce) icons += '🥬';
-        if (p.tomato) icons += '🍅';
+        if (p.cheese) icons += '<img src="cheese.png" class="food-img-sm">';
+        if (p.bacon) icons += '<img src="bacon.png" class="food-img-sm">';
+        if (p.lettuce) icons += '<img src="veg.png" class="food-img-sm">';
+        if (p.tomato) icons += '<img src="tomato.png" class="food-img-sm">';
         el.innerHTML = `
           <div class="item-icon" style="font-size:20px;">${icons}</div>
           <div class="item-label">${selectedPlate === i ? '★ 選取中 (可拖給客人)' : '點選取 / 拖給客人'}</div>
