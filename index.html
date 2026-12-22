@@ -128,22 +128,40 @@
     /* 頂部資訊列 */
     #top-bar {
       background: rgba(24, 21, 38, 0.92);
-      padding: 10px 12px;
+      padding: 10px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: bold;
       border-bottom: 2px solid #ff9f1c;
+      gap: 4px;
     }
     .stat-box span { color: #ffbf69; }
+    .weather-badge {
+      padding: 3px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .weather-sunny {
+      background: rgba(251, 191, 36, 0.22);
+      border: 1px solid #fbbf24;
+      color: #fde047;
+    }
+    .weather-cloudy {
+      background: rgba(148, 163, 184, 0.25);
+      border: 1px solid #94a3b8;
+      color: #cbd5e1;
+    }
     .mini-rank-btn {
       background: #2b2640;
       color: #ffbf69;
       border: 1px solid #ff9f1c;
       border-radius: 12px;
-      padding: 4px 8px;
-      font-size: 12px;
+      padding: 4px 7px;
+      font-size: 11px;
       cursor: pointer;
     }
 
@@ -486,6 +504,7 @@
       <div class="stat-box">👨‍🍳 <span id="displayChefName">大廚</span></div>
       <div class="stat-box">💰 $<span id="score">0</span></div>
       <div class="stat-box">⏱️ <span id="timer">120</span>s</div>
+      <div id="weatherDisplay" class="weather-badge weather-sunny">☀️ 晴 +10%</div>
       <button class="mini-rank-btn" onclick="openFullLeaderboard()">🏆 榜單</button>
     </div>
 
@@ -530,7 +549,7 @@
     <!-- 開始與結算覆蓋層 -->
     <div id="overlay">
       <h1 id="ov-title">🍔 小鎮漢堡大廚 2.0</h1>
-      <p id="ov-desc">新增炸薯條、冰淇淋、起司培根！<br>肉排熟透後可<strong>直接拖曳</strong>到有麵包的托盤上！</p>
+      <p id="ov-desc">新增炸薯條、冰淇淋、起司培根與天氣系統！<br><strong>☀️ 晴天收入 +10%</strong> / <strong>☁️ 陰天收入 -10%</strong></p>
       <input type="text" id="chefNameInput" maxlength="10" placeholder="請輸入你的大廚暱稱">
       <div class="btn-group">
         <button id="startBtn" onclick="startGame()">開始營業</button>
@@ -602,9 +621,11 @@
       </div>
     </div>
     <div class="tips-box">
-      🖐️ <strong>拖曳與操作技巧：</strong><br>
-      1. 肉排變<strong>綠色</strong>後，可用滑鼠或手指<strong>按住拖到托盤</strong>（或直接點擊）。<br>
-      2. 肉排熟透時間大幅延長，不用怕一秒燒焦囉！
+      🌦️ <strong>今日天氣影響：</strong><br>
+      ☀️ 晴天：出餐總收入 <strong>+10%</strong><br>
+      ☁️ 陰天：出餐總收入 <strong>-10%</strong><br><br>
+      🖐️ <strong>操作技巧：</strong><br>
+      肉排變<strong>綠色</strong>後，按住拖到托盤（或直接點擊）。
     </div>
   </aside>
 </div>
@@ -614,9 +635,11 @@
   let timeLeft = 120;
   let gameInterval = null;
   let isPlaying = false;
+  let currentWeather = 'sunny'; // 'sunny' (+10%) 或 'cloudy' (-10%)
 
   const chefNameInput = document.getElementById('chefNameInput');
   const displayChefName = document.getElementById('displayChefName');
+  const weatherDisplay = document.getElementById('weatherDisplay');
   const rankListEl = document.getElementById('rankList');
   const fullRankModal = document.getElementById('fullRankModal');
   const fullRankListEl = document.getElementById('fullRankList');
@@ -636,6 +659,17 @@
   let customers = [null, null, null];
 
   let dragState = null;
+
+  function setRandomWeather() {
+    currentWeather = Math.random() < 0.5 ? 'sunny' : 'cloudy';
+    if (currentWeather === 'sunny') {
+      weatherDisplay.textContent = '☀️ 晴 +10%';
+      weatherDisplay.className = 'weather-badge weather-sunny';
+    } else {
+      weatherDisplay.textContent = '☁️ 陰 -10%';
+      weatherDisplay.className = 'weather-badge weather-cloudy';
+    }
+  }
 
   function startCustomDrag(e, type, index, iconHtml) {
     if (!isPlaying) return;
@@ -780,7 +814,7 @@
     t.textContent = msg;
     t.style.opacity = 1;
     clearTimeout(t.timer);
-    t.timer = setTimeout(() => { t.style.opacity = 0; }, 1300);
+    t.timer = setTimeout(() => { t.style.opacity = 0; }, 1400);
   }
 
   function startGame() {
@@ -800,9 +834,13 @@
     customers = [null, null, null];
     isPlaying = true;
 
+    setRandomWeather();
+
     document.getElementById('score').textContent = score;
     document.getElementById('timer').textContent = timeLeft;
     document.getElementById('overlay').style.display = 'none';
+
+    showToast(currentWeather === 'sunny' ? '☀️ 今日晴天！所有收入 +10%' : '☁️ 今日陰天，所有收入 -10%');
 
     spawnCustomer();
     renderAll();
@@ -1041,10 +1079,14 @@
       if (req.ice) { iceCream.state = 'empty'; iceCream.progress = 0; }
 
       const tip = Math.round((cust.patience / 100) * 12);
-      const earned = req.price + tip;
+      const baseEarned = req.price + tip;
+      const weatherMultiplier = currentWeather === 'sunny' ? 1.1 : 0.9;
+      const earned = Math.round(baseEarned * weatherMultiplier);
+      const weatherTag = currentWeather === 'sunny' ? '☀️+10%' : '☁️-10%';
+
       score += earned;
       document.getElementById('score').textContent = score;
-      showToast(`完美出餐！+$${earned} (小費 $${tip})`);
+      showToast(`完美出餐！+$${earned} (${weatherTag})`);
       customers[slot] = null;
       renderAll();
     } else {
@@ -1066,8 +1108,9 @@
     clearInterval(gameInterval);
     saveToLeaderboard(currentChefName, score);
 
+    const wLabel = currentWeather === 'sunny' ? '☀️ 晴天 (+10%)' : '☁️ 陰天 (-10%)';
     document.getElementById('ov-title').textContent = '⏰ 營業結束！';
-    document.getElementById('ov-desc').innerHTML = `<strong>${currentChefName}</strong> 今日總營業額：<strong>$${score}</strong>`;
+    document.getElementById('ov-desc').innerHTML = `今日天氣：${wLabel}<br><strong>${currentChefName}</strong> 今日總營業額：<strong>$${score}</strong>`;
     document.getElementById('startBtn').textContent = '再玩一局';
     document.getElementById('overlay').style.display = 'flex';
   }
